@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Vật Lý THPT 10 &amp; 12 – Hệ Thống Luyện Đề Cuối Kỳ I</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp Physics & Math formulas -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" id="btnHomeLogo" title="Về trang chủ">
+        <span class="brand-icon">⚛️</span>
+        <span class="brand-text">
+          <strong>Vật Lý THPT 10 &amp; 12</strong>
+          <small>Luyện đề CKI chuẩn cấu trúc mới</small>
+        </span>
+      </button>
+      <nav class="topbar-actions" id="topbarActions">
+        <button type="button" class="btn btn-ghost btn-sm" id="navHome">Trang chủ</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="navStudent">Khu vực Học sinh</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="navTeacher">Khu vực Giáo viên</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="main-container" id="appRoot">
+    <!-- ==================== VIEW 1: LANDING ==================== -->
+    <section id="viewLanding" class="view active">
+      <div class="hero">
+        <span class="hero-badge">📚 Ngân hàng 33 đề ôn tập Cuối Kỳ I</span>
+        <h1>Hệ Thống Ôn Tập &amp; Luyện Đề <span class="text-gradient">Vật Lý 10 &amp; 12</span></h1>
+        <p class="hero-sub">
+          Phân loại độ khó khoa học từ Cơ bản đến Nâng cao, tự động chấm điểm cả 4 phần
+          (Trắc nghiệm, Đúng/Sai, Trả lời ngắn và Tự luận điền đáp số) kèm lời giải chi tiết bản chất vật lý.
+        </p>
+
+        <div class="role-grid">
+          <div class="role-card role-student" id="cardGoStudent" role="button" tabindex="0">
+            <div class="role-icon">🎓</div>
+            <h2>Dành cho Học sinh</h2>
+            <p>Chọn khối lớp (Vật lý 10 hoặc 12), xem lộ trình đề từ Dễ đến Khó, làm bài có bấm giờ và xem giải thích chi tiết từng bước.</p>
+            <div class="role-meta" id="landingExamCounts">14 đề Vật lý 10 • 19 đề Vật lý 12</div>
+            <span class="btn btn-primary role-cta">Vào làm bài ngay →</span>
+          </div>
+
+          <div class="role-card role-teacher" id="cardGoTeacher" role="button" tabindex="0">
+            <div class="role-icon">👩‍🏫</div>
+            <h2>Dành cho Giáo viên</h2>
+            <p>Xem bảng tổng hợp điểm số, thời gian làm bài, lịch sử làm bài của từng học sinh theo từng đề và xuất file CSV/Excel nhanh chóng.</p>
+            <div class="role-meta">Không cần mật khẩu • Lưu trữ tự động</div>
+            <span class="btn btn-secondary role-cta">Mở bảng quản trị →</span>
+          </div>
+        </div>
+
+        <div class="feature-strip">
+          <div class="feature-pill">🟢🟡🔴 Phân loại 3 mức độ khó rõ ràng</div>
+          <div class="feature-pill">📐 Công thức Toán – Lý sắc nét (KaTeX)</div>
+          <div class="feature-pill">⚡ Chấm điểm tức thì 4 phần (thang 10)</div>
+          <div class="feature-pill">💡 Lời giải từng bước &amp; chỉ rõ bẫy</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: STUDENT EXAM LIST ==================== -->
+    <section id="viewStudentList" class="view">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Khu vực Học sinh</span>
+          <h2>Chọn khối lớp &amp; đề ôn tập</h2>
+          <p class="muted">Các đề đã được phân tích và sắp xếp theo thứ tự <strong>tăng dần mức độ khó</strong>.</p>
+        </div>
+        <div class="grade-tabs" role="tablist">
+          <button type="button" class="grade-tab active" data-grade="10">Vật lý 10 (<span id="countGrade10">14</span> đề)</button>
+          <button type="button" class="grade-tab" data-grade="12">Vật lý 12 (<span id="countGrade12">19</span> đề)</button>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="diff-filters">
+          <button type="button" class="filter-chip active" data-diff="all">Tất cả mức độ</button>
+          <button type="button" class="filter-chip" data-diff="easy">🟢 Dễ / Cơ bản</button>
+          <button type="button" class="filter-chip" data-diff="medium">🟡 Trung bình / Khá</button>
+          <button type="button" class="filter-chip" data-diff="hard">🔴 Khó / Nâng cao</button>
+        </div>
+        <div class="search-wrap">
+          <input type="search" id="examSearchInput" placeholder="Tìm tên đề hoặc chủ đề..." />
+        </div>
+      </div>
+
+      <div class="exam-grid" id="examListGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: EXAM TAKING ==================== -->
+    <section id="viewExamTake" class="view">
+      <div class="exam-sticky-bar">
+        <div class="exam-sticky-left">
+          <button type="button" class="btn btn-ghost btn-sm" id="btnBackToList">← Danh sách đề</button>
+          <div class="exam-sticky-title">
+            <strong id="takeExamTitle">Đề thi</strong>
+            <span id="takeStudentBadge" class="student-pill">Học sinh</span>
+          </div>
+        </div>
+        <div class="exam-sticky-right">
+          <div class="progress-wrap" title="Tiến độ hoàn thành">
+            <div class="progress-text"><span id="progressCount">0/0</span> câu đã làm</div>
+            <div class="progress-track"><div class="progress-fill" id="progressBarFill"></div></div>
+          </div>
+          <div class="timer-box" id="timerBox">⏱ <span id="timerDisplay">45:00</span></div>
+          <button type="button" class="btn btn-primary btn-sm" id="btnSubmitTop">Nộp bài</button>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <div class="exam-main" id="examQuestionsContainer"></div>
+
+        <aside class="exam-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-head">
+              <h3>Bảng câu hỏi</h3>
+              <button type="button" class="btn-link" id="btnToggleMobileNav">Ẩn/Hiện</button>
+            </div>
+            <div class="nav-legend">
+              <span><i class="dot dot-empty"></i>Chưa làm</span>
+              <span><i class="dot dot-done"></i>Đã làm</span>
+              <span><i class="dot dot-flag"></i>Đánh dấu</span>
+            </div>
+            <div id="questionNavGrid" class="q-nav-container"></div>
+            <button type="button" class="btn btn-primary btn-block" id="btnSubmitSide">Nộp bài &amp; Chấm điểm</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: EXAM RESULT & REVIEW ==================== -->
+    <section id="viewExamResult" class="view">
+      <div class="result-banner" id="resultBanner"></div>
+      <div class="result-actions">
+        <button type="button" class="btn btn-primary" id="btnExpandAllExp">Mở tất cả giải thích</button>
+        <button type="button" class="btn btn-secondary" id="btnCollapseAllExp">Thu gọn giải thích</button>
+        <button type="button" class="btn btn-outline" id="btnRetryExam">Làm lại đề này</button>
+        <button type="button" class="btn btn-ghost" id="btnResultToList">← Chọn đề khác</button>
+      </div>
+      <div class="result-filter-bar">
+        <button type="button" class="filter-chip active" data-rfilter="all">Tất cả câu hỏi</button>
+        <button type="button" class="filter-chip" data-rfilter="wrong">Chỉ xem câu sai / chưa trọn điểm</button>
+        <button type="button" class="filter-chip" data-rfilter="correct">Chỉ xem câu đúng</button>
+      </div>
+      <div id="resultReviewContainer" class="review-container"></div>
+    </section>
+
+    <!-- ==================== VIEW 5: TEACHER DASHBOARD ==================== -->
+    <section id="viewTeacher" class="view">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow">Khu vực Giáo viên</span>
+          <h2>Bảng Tổng Hợp Kết Quả Học Sinh</h2>
+          <p class="muted">Theo dõi điểm số, thời gian và chi tiết bài làm của từng học sinh lưu trên trình duyệt này.</p>
+        </div>
+        <div class="teacher-top-btns">
+          <button type="button" class="btn btn-primary btn-sm" id="btnExportCsv">⬇ Xuất CSV / Excel</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btnCopySummary">📋 Sao chép bảng</button>
+          <button type="button" class="btn btn-danger-outline btn-sm" id="btnClearResults">🗑 Xóa dữ liệu</button>
+        </div>
+      </div>
+
+      <div class="stats-grid" id="teacherStatsGrid"></div>
+
+      <div class="teacher-filters">
+        <select id="teacherFilterGrade">
+          <option value="all">Tất cả khối lớp</option>
+          <option value="10">Vật lý 10</option>
+          <option value="12">Vật lý 12</option>
+        </select>
+        <select id="teacherFilterExam">
+          <option value="all">Tất cả đề thi</option>
+        </select>
+        <input type="search" id="teacherSearchStudent" placeholder="Tìm theo họ tên học sinh..." />
+      </div>
+
+      <div class="table-card">
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Họ và tên</th>
+                <th>Khối</th>
+                <th>Đề thi</th>
+                <th>Điểm (/10)</th>
+                <th>Chi tiết 4 phần</th>
+                <th>Thời gian</th>
+                <th>Ngày nộp</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody"></tbody>
+          </table>
+        </div>
+        <div id="teacherEmptyState" class="empty-state" style="display:none;">
+          Chưa có lượt làm bài nào được ghi nhận. Khi học sinh nộp bài, kết quả sẽ hiển thị ngay tại đây.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Enter Student Name before starting exam -->
+  <div class="modal-backdrop" id="startExamModal" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="btnCloseStartModal" aria-label="Đóng">×</button>
+      <span class="modal-badge" id="modalExamDiff">Mức độ</span>
+      <h3 id="modalExamTitle">Tên đề thi</h3>
+      <p class="muted" id="modalExamDesc"></p>
+      <div class="modal-info-row" id="modalExamMeta"></div>
+      <form id="startExamForm">
+        <label class="form-label" for="studentNameInput">Họ và tên học sinh <span class="req">*</span></label>
+        <input type="text" id="studentNameInput" class="form-input" placeholder="Ví dụ: Nguyễn Minh Anh - 12A1" required autocomplete="name" />
+        <p class="form-hint">Tên này sẽ hiển thị trên bảng kết quả của Giáo viên.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="btnCancelStart">Hủy</button>
+          <button type="submit" class="btn btn-primary">Bắt đầu làm bài →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Teacher Attempt Detail -->
+  <div class="modal-backdrop" id="attemptDetailModal" aria-hidden="true">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" id="btnCloseDetailModal" aria-label="Đóng">×</button>
+      <h3 id="detailModalTitle">Chi tiết bài làm</h3>
+      <div id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- ==================== DATA BANK (TÁCH RIÊNG DỄ CẬP NHẬT) ==================== -->
+  <!--
+    HƯỚNG DẪN THÊM ĐỀ MỚI SAU NÀY:
+    1. Tạo file mới trong data/ly10/ hoặc data/ly12/ (ví dụ data/ly10/de-15.js)
+    2. Đăng ký metadata đề mới vào data/exams-index.js (theo đúng thứ tự độ khó)
+    3. Thêm 1 thẻ <script src="data/ly10/de-15.js"></script> vào danh sách bên dưới.
+  -->
+  <script>window.EXAM_BANK = window.EXAM_BANK || {};</script>
+  <script src="data/exams-index.js"></script>
+
+  <!-- Vật lý 10 (14 đề - sắp xếp từ Dễ đến Khó) -->
+  <script src="data/ly10/de-01.js"></script>
+  <script src="data/ly10/de-02.js"></script>
+  <script src="data/ly10/de-03.js"></script>
+  <script src="data/ly10/de-04.js"></script>
+  <script src="data/ly10/de-05.js"></script>
+  <script src="data/ly10/de-06.js"></script>
+  <script src="data/ly10/de-07.js"></script>
+  <script src="data/ly10/de-08.js"></script>
+  <script src="data/ly10/de-09.js"></script>
+  <script src="data/ly10/de-10.js"></script>
+  <script src="data/ly10/de-11.js"></script>
+  <script src="data/ly10/de-12.js"></script>
+  <script src="data/ly10/de-13.js"></script>
+  <script src="data/ly10/de-14.js"></script>
+
+  <!-- Vật lý 12 (19 đề - sắp xếp từ Dễ đến Khó) -->
+  <script src="data/ly12/de-01.js"></script>
+  <script src="data/ly12/de-02.js"></script>
+  <script src="data/ly12/de-03.js"></script>
+  <script src="data/ly12/de-04.js"></script>
+  <script src="data/ly12/de-05.js"></script>
+  <script src="data/ly12/de-06.js"></script>
+  <script src="data/ly12/de-07.js"></script>
+  <script src="data/ly12/de-08.js"></script>
+  <script src="data/ly12/de-09.js"></script>
+  <script src="data/ly12/de-10.js"></script>
+  <script src="data/ly12/de-11.js"></script>
+  <script src="data/ly12/de-12.js"></script>
+  <script src="data/ly12/de-13.js"></script>
+  <script src="data/ly12/de-14.js"></script>
+  <script src="data/ly12/de-15.js"></script>
+  <script src="data/ly12/de-16.js"></script>
+  <script src="data/ly12/de-17.js"></script>
+  <script src="data/ly12/de-18.js"></script>
+  <script src="data/ly12/de-19.js"></script>
+
+  <!-- Application Logic -->
+  <script src="js/storage.js"></script>
+  <script src="js/grading.js"></script>
+  <script src="js/student.js"></script>
+  <script src="js/teacher.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
